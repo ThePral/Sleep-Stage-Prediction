@@ -1,5 +1,12 @@
 # Supervised recovery and validation execution — 13 November 2026
 
+1 December current replication status: M0/M1 seed-123 recovery completed and
+all twenty-seven low-budget/preparation/SSL jobs verify. Restored-boundary
+arrays and non-timing state match their source checkpoints exactly; this does
+not establish full-schedule uninterrupted equivalence. There is no incomplete
+job or scheduler lock. Use the [fresh full-budget stage](REPLICATION_CPU.md),
+M0–M6 at budget 70/seed 17, stopping at 34/48, without retry flags.
+
 28 November current replication recovery: M0/seed 123 completed; M1 retains six
 sealed epochs and 113,532 optimizer steps after the outage. The current
 [six-job restart](REPLICATION_CPU.md) archives the dead scheduler lock, restores

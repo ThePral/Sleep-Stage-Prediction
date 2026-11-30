@@ -58,16 +58,22 @@ the same CPU launcher via powershell -Command passes all guard checks. Lock
 rename was mocked/prevented in probes; no training or lock mutation occurred.
 Use the corrected -Command restart in docs/operations/REPLICATION_CPU.md;
 do not edit frozen src or bypass the actual process/lock safety checks.
+The 1 December review supersedes the outage state: twenty-seven completed-job
+seals verify and all twenty-one low-budget models across seeds 17/42/123 are
+complete. The seed-123 block has 68 epochs and 78 recovery generations across
+retained attempts (38.40 recorded fit hours, excluding unfinished interruption
+work). M0 and M1 restored boundaries after epochs one and six with exactly equal
+arrays/non-timing state and then completed. This is not a full-schedule
+uninterrupted equivalence claim. No scheduler lock or incomplete ledger job remains.
 Source/packages and original participant budgets match; protocol/recipe hashes
-are archived with the study. The next user-run restart is exactly six supervised
-jobs, M1–M6 at draw42_n18/seed123, with --retry-failed --resume-supervised
---recover-stale-lock to archive the dead lock and restore M1 after epoch six,
-stopping before budget 70 and reporting the expected
-27/48 summary for inspection. Do not advance stages
+are archived with the study. The next user-run stage is exactly seven supervised
+jobs, M0–M6 at draw42_n70/seed17, using the -Command CPU launcher with --max-jobs 7
+and no retry/lock-recovery flags. Stop before seed-42 full-budget fits and report
+the expected 34/48 summary for inspection. Do not advance stages
 automatically. SSL scheduler epoch resume is not implemented by the supervised
 resume flag. The historical seed-42 study is not pooled as a new-version seed.
 See `docs/operations/REPLICATION_CPU.md`, `docs/REPLICATION_PROTOCOL_CPU_2026-11-20.md`
-and `reports/recovery_guard_2026-11-28/`. Do not generalize
+and `reports/replication_cpu_stage5_2026-12-01/`. Do not generalize
 the synthetic recovery result to untested configurations or claim measured speedup. The
 completed 18-job seed-42 study remains preserved historical evidence; edited
 source requires new study directories. See `docs/operations/SUPERVISED_RECOVERY.md`.

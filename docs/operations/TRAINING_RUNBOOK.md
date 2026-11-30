@@ -1,5 +1,11 @@
 # Reproducible training commands
 
+1 December current handoff: all twenty-seven preparation/SSL/low-budget jobs
+completed and verified. Use the current first full-budget command in
+[REPLICATION_CPU.md](REPLICATION_CPU.md): M0–M6 at budget 70/seed 17, stopping
+at 34/48. No retry or lock-recovery flags are needed for this fresh block.
+Earlier restart commands below remain historical.
+
 28 November current handoff: twenty-one jobs are complete after M0/seed 123
 finished. The original -File restart hit a guard false positive on its own
 PowerShell parent. Use the verified -Command form in REPLICATION_CPU.md.

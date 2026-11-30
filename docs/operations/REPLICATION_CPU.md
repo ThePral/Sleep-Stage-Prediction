@@ -5,14 +5,34 @@ The study is frozen at `runs/bilstm_replication_cpu_2026-11-20` with 48 jobs.
 All six preparation/SSL jobs have completed and verified, including ten SSL
 epochs for each of seeds 17/42/123. The first seven supervised models at budget
 18/seed 17 also completed and verified. The seed-42 block now verifies as well:
-twenty-one of forty-eight jobs are complete after M0/seed 123 finished. The
-28 November outage interrupted M1/seed 123 with epoch six safely sealed.
+twenty-seven of forty-eight jobs are complete after all low-budget seed-123
+models finished. The interrupted fits recovered successfully; all twenty-one
+low-budget models across three seeds are complete. No incomplete ledger job or
+scheduler lock remains.
 Its [source protocol](../REPLICATION_PROTOCOL_CPU_2026-11-20.md)
 fixes all seven models, both budgets and seeds 17, 42 and 123. Source/package,
 participant-budget, protocol and recipe checks passed. Core source and the
 environment remain unchanged from the accepted CPU engineering checks.
 
-## Current outage restart
+## Current first full-budget block
+
+The [low-label completion and recovery review](../../reports/replication_cpu_stage5_2026-12-01/README.md)
+verifies all twenty-seven completed jobs and the seed-123 block's 68 epochs,
+78 retained recovery generations and exact restored-boundary state. Run once:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& './scripts/research_cpu.ps1' -m src.experiments.run execute --study-dir runs/bilstm_replication_cpu_2026-11-20 --live --max-jobs 7"
+```
+
+This trains M0–M6 at the full 70-participant budget and seed 17, reusing the
+prepared normalizer and seed-17 SSL encoder. It stops before full-budget
+seed-42 fits. Expect forty-eight planned, thirty-four completed, seven executed
+and `limited_run: false`. There is no failed job or stale lock to recover, so
+the prior retry flags are unnecessary. The larger training dataset can change
+runtime substantially. Keep source/packages unchanged and report the summary
+before advancing. Each invocation's job limit counts additional jobs.
+
+## Completed outage restart
 
 The original `powershell -File ... -m ...` restart triggered a guard false
 positive on its own PowerShell parent. The

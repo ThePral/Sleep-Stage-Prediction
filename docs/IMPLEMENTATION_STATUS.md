@@ -1,5 +1,12 @@
 # Recovery/validation engineering handoff - 13 November 2026
 
+1 December current state: twenty-seven replication jobs verify, including all
+twenty-one low-budget models across three seeds. The
+[completion/recovery review](../reports/replication_cpu_stage5_2026-12-01/README.md)
+verifies seed 123's 68 epochs, 78 retained recovery generations and exact restored
+boundaries for M0/M1. The next user-run block is M0–M6 at budget 70/seed 17,
+stopping at 34/48. No training was launched by the assistant.
+
 28 November outage update: twenty-one replication job seals verify. M0/seed 123
 completed eleven epochs; M1/seed 123 has six sealed epochs and 113,532 saved
 optimizer updates. The [recovery inspection](../reports/replication_power_loss_2026-11-28/README.md)

@@ -1,5 +1,12 @@
 # Next steps after the first completed study — 12 November 2026
 
+1 December current handoff: all twenty-seven preparation/SSL/low-budget jobs
+completed and verified, including twenty-one models across three seeds. The
+recovered seed-123 block has 68 epochs and 78 retained recovery generations;
+its restored boundary states match their source checkpoints exactly. Use the
+[first full-budget command](operations/REPLICATION_CPU.md) for M0–M6 at budget
+70/seed 17, stopping at 34/48. Earlier outage commands below are historical.
+
 28 November current status: twenty-one jobs have completed and their seals
 verify. The initial restart was blocked by its own PowerShell -File parent;
 use the corrected -Command form in the current terminal handoff. Read-only
